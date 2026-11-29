@@ -609,6 +609,23 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
 @media(max-width:640px){.gm-hd{grid-template-columns:1fr;justify-items:stretch}.gm-tm.home{flex-direction:row}.gm-mid{max-width:none;order:-1}.gm-sc{margin-left:auto;font-size:40px}.gm-two{grid-template-columns:1fr}.gm-cr{grid-template-columns:54px 1fr 54px}}
 .gm-th{grid-template-columns:1fr 1fr}.gm-th>span{white-space:nowrap}.gm-th>span b{overflow:hidden;text-overflow:ellipsis}
 .gm-lead2>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* phones: a compact header that scrolls away; the tab bar stays pinned instead */
+@media(max-width:700px){
+ .board{position:relative;top:auto;padding-block:8px 8px;padding-inline:12px}
+ .board-in{gap:6px 10px}
+ .brand{font-size:18px;letter-spacing:.01em}
+ .brand small{display:none}
+ #seasonCells{flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;order:3;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ #seasonCells::-webkit-scrollbar{display:none}
+ #seasonCells .cell{flex:0 0 auto;padding:3px 8px;min-width:0;max-width:190px}
+ #seasonCells .cell .k{font-size:9px;letter-spacing:.1em}
+ #seasonCells .cell .v{font-size:15px}
+ #seasonCells .cell .s{font-size:10.5px}
+ .board-actions{margin-left:0;order:2;gap:6px}
+ .board-actions button{padding:3px 10px;font-size:12px;min-height:0;line-height:1.3}
+ .tabs{position:sticky;top:0;z-index:6;background:var(--bg);margin-block:8px 10px;padding-top:4px}
+ .tabs .tab{padding:8px 12px;font-size:14px}
+}
 </style>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
