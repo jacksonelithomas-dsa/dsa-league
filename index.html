@@ -5229,7 +5229,8 @@ function hbAuto(team) {
   return { slots: lu.map(p => p.id), pos };
 }
 const hbTeamDone = (team, wk) => HB_GAMES.some(g => g.wk === wk && (g.away === team || g.home === team) && typeof gmFin === 'function' && gmFin(HB.scores[g.gid]));
-const hbFrozen = (team, wk) => !!(HB.snaps && HB.snaps[hbSnap(wk, team)]) || wk < hbCur() || (wk === hbCur() && !!(HB.cfg && HB.cfg.locked)) || hbTeamDone(team, wk);
+// a week's lineup is fixed once the week is past, the current week is locked, or that team's game is played; a leftover locked copy from a lock that was undone does not count
+const hbFrozen = (team, wk) => wk < hbCur() || (wk === hbCur() && !!(HB.cfg && HB.cfg.locked)) || hbTeamDone(team, wk);
 function hbAsPlayed(team, wk) {
   const sn = HB.snaps && HB.snaps[hbSnap(wk, team)]; if (sn && sn.slots && sn.slots.length) return { slots: Array.from(sn.slots), pos: Object.assign({}, sn.pos || {}), stars: sn.stars || [], bad: sn.bad || [], saved: true, from: wk, src: sn.fix === 'box' ? 'set from the box score' : sn.fix === 'site' ? 'checked against the box score' : sn.fix === 'cm' ? 'set by the commissioner' : 'locked' };
   const ax = hbFromAuto(team, wk); if (ax) return ax;
