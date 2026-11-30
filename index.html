@@ -5593,6 +5593,7 @@ function hbStarBlock(team, wk, id) {
   return '';
 }
 function hbChecks(team) {
+  if (typeof HE.wk === 'number' && hbFrozen(team, HE.wk)) { const ros = new Set(hbRoster(team)), tr = HE.order.filter(i => !ros.has(i)); const nx = HB_WEEKS.find(w => w > HE.wk && !hbFrozen(team, w)); return tr.length ? [`Week ${HE.wk} is locked or played, so this is the lineup as it was. ${tr.map(hbSn).join(' and ')} ${tr.length === 1 ? 'has' : 'have'} been traded since.${nx ? ' Set your week ' + nx + ' lineup to use your new roster.' : ''}`] : []; }
   const gl = typeof HE.wk === 'number' && !hbFrozen(team, HE.wk) ? (hbLineup(team, HE.wk) || {}).gone || [] : [], gone = gl.filter(i => !HE.order.includes(i));
   const r = hbProfs(hbRosterE(team)), m = gone.length && HE.order.length < 9 ? [`${gone.map(hbSn).join(' and ')} ${gone.length === 1 ? 'is' : 'are'} no longer on the team, so ${gone.length === 1 ? 'that spot is' : 'those spots are'} empty. Fill ${gone.length === 1 ? 'it' : 'them'} and save.`] : [], lu = HE.order.map(i => P[i]).filter(Boolean), at = q => lu.find(p => HE.pos[p.id] === q);
   if (lu.length < 9) m.push(`${lu.length} of 9 starters on the field.`);
@@ -5610,7 +5611,8 @@ function hbLineupView() {
   if (mine) team = mine; if (W && !mine) team = HB.wteam || team || TEAMS[0];
   const CM = hbAdmin() && !W; if (CM) team = HB.cmTeam || team || TEAMS[0];
   if (!team) return '<div class="panel"><div class="pad note">Join a team with your code to set a lineup.</div></div><div class="hb-wilink"><button class="linkb" data-wimode="1">Try a what-if roster ›</button></div>';
-  const wk = W ? 'wi' : (HB.lweek || hbCur()); if (!W) HB.lweek = wk;
+  if (!W && (!HB.lweek || HB.lweekTeam !== team)) { const cur = hbCur(); HB.lweek = HB_WEEKS.find(w => w >= cur && !hbFrozen(team, w)) || cur; HB.lweekTeam = team; }
+  const wk = W ? 'wi' : HB.lweek;
   if (HE.team !== team || HE.wk !== wk) hbLoad(team, wk);
   if (W) { WI.lu = { order: HE.order.slice(), pos: Object.assign({}, HE.pos), stars: [...HE.stars] }; wiSave(); }
   const ed = hbEditable(team, wk), r = hbProfs(hbRosterE(team)), bench = r.filter(p => !HE.order.includes(p.id)), msgs = hbChecks(team);
@@ -5665,12 +5667,14 @@ document.addEventListener('dragend', () => { HE.drag = null; });
 
 /* ---- rosters (all teams, most recent saved lineups, stars) ---- */
 function hbRostersView() {
-  const cur = hbCur(), wk = HB.rweek || (HB.cfg && HB.cfg.locked && HB_WEEKS.includes(cur + 1) ? cur + 1 : cur); HB.rweek = wk;
+  const cur = hbCur(), done = (HB.cfg && HB.cfg.locked) || TEAMS.every(t => hbFrozen(t, cur)), wk = HB.rweek || (done && HB_WEEKS.includes(cur + 1) ? cur + 1 : cur); HB.rweek = wk;
   const cards = TEAMS.map(t => {
     const fz = hbFrozen(t, wk), ts = 0, ros = new Set(hbRoster(t)), l = hbLineup(t, wk), r = hbProfs(hbRoster(t)), doc = hbDoc(t, wk), prev = (hbDoc(t, wk - 1) || {}).stars || [];
     const starters = l ? l.slots : [], bench = r.filter(p => !starters.includes(p.id)), tm = l ? hbBuilt(t, l) : null, stars = l ? l.stars : [];
     const row = (id, i) => `<tr><td class="l">${i != null ? `<span class="muted">${i + 1}</span> ` : ''}${ico(P[id], 20)}<b class="pclick" data-pid="${id}">${esc(hbSn(id))}</b> ${P[id].cap ? '<span class="chip cap">C</span>' : ''}${!ros.has(id) ? ' <span class="chip" title="Traded away since this lineup was set">traded</span>' : ''}${stars.includes(id) ? ' <b class="hb-s" title="Starred this week">★</b>' : ''}${prev.includes(id) ? ' <span class="chip w" title="Starred last week, so not eligible this week">★ last wk</span>' : ''}</td><td>${esc(l && l.pos[id] || '')}</td><td class="num">${P[id].bat.toFixed(2)}</td><td class="num">${P[id].ra.toFixed(1)}</td></tr>`;
+    const traded = starters.filter(i => !ros.has(i));
     return `<div class="panel"><h2>${hbLogo(t, true)}${esc(t)} <span>${hbRec(t)} · ${r.length} players${tm ? ' · chem ' + (tm.chem.good - tm.chem.bad) : ''} · ${fz && l ? 'week ' + wk + ' lineup, ' + esc(gmLuSrc(l)) + (ts ? ' · roster as of then' : '') : doc ? 'saved for week ' + wk : l && l.saved ? 'carried from week ' + l.from : 'auto lineup, not saved'}</span></h2>
+     ${traded.length ? `<div class="pad note" style="padding-bottom:0">Week ${wk} lineup as it was. ${traded.map(hbSn).map(esc).join(' and ')} ${traded.length === 1 ? 'has' : 'have'} been traded since.</div>` : ''}
      <div class="tbl-wrap"><table><thead><tr><th class="l">Lineup</th><th>Pos</th><th>Bat</th><th>RA</th></tr></thead><tbody>${starters.map((id, i) => row(id, i)).join('') || '<tr><td class="l muted" colspan="4">No roster yet.</td></tr>'}</tbody></table></div>
      ${bench.length ? `<div class="pad"><div class="note" style="margin-bottom:4px">Dugout</div><div class="chips">${bench.map(p => `<span class="chip">${ico(p, 16)}<span class="pclick" data-pid="${p.id}">${esc(hbSn(p.id))}</span>${stars.includes(p.id) ? ' <b class="hb-s">★</b>' : ''}</span>`).join('')}</div></div>` : ''}</div>`; }).join('');
   return `<div class="panel"><h2>Rosters <span>Current rosters, with each team's lineup and stars for the week</span></h2><div class="pad" style="display:grid;gap:10px">${hbWeekBar('rweek', wk)}
