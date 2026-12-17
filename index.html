@@ -7430,7 +7430,7 @@ function stLiveRows() {
     const sc = HB.scores[g.gid]; if (!sc || !sc.box) continue;
     for (const side of ['away', 'home']) {
       const b = sc.box[side]; if (!b) continue; const team = g[side], seen = new Set();
-      const get = name => { const j = hbPid(name), k = (j == null ? 'n' + name : 'p' + j) + '|' + team; let o = m.get(k); if (!o) { o = stBlank(6, j == null ? -1 : j, j == null ? name : P[j].name, team); o.GSc = null; m.set(k, o); } if (!seen.has(k)) { seen.add(k); o.G++; } return o; };
+      const get = name => { const j = hbPid(name), k = j == null ? 'n' + name + '|' + team : 'p' + j; let o = m.get(k); if (!o) { o = stBlank(6, j == null ? -1 : j, j == null ? name : P[j].name, team); o.GSc = null; o._lw = -1; m.set(k, o); } if (g.wk >= o._lw) { o._lw = g.wk; o.t = team; } if (!seen.has(k)) { seen.add(k); o.G++; } return o; };
       for (const x of b.bat || []) {
         const o = get(x.p), b2 = stN(x.b2), b3 = stN(x.b3), hr = stN(x.hr), b1 = x.b1 != null ? stN(x.b1) : Math.max(0, stN(x.h) - b2 - b3 - hr);
         o.AB += stN(x.ab); o.b1 += b1; o.b2 += b2; o.b3 += b3; o.HR += hr; o.H += b1 + b2 + b3 + hr; o.RBI += stN(x.rbi); o.BB += stN(x.bb); o.SO += stN(x.so); o.SP += stN(x.sx); o.BC += stN(x.bc); o.BT += stN(x.bt); o.E += stN(x.e); o.OUT += stN(x.outs); o.MVP += stN(x.mvp);
@@ -7441,7 +7441,8 @@ function stLiveRows() {
       }
     }
   }
-  return [...m.values()];
+  const own = {}; TEAMS.forEach(t => hbRoster(t).forEach(i => own[i] = t));
+  return [...m.values()].map(o => { if (o.pid >= 0 && own[o.pid]) o.t = own[o.pid]; delete o._lw; return o; });
 }
 let ST_BASE = null;
 function stBase() {
