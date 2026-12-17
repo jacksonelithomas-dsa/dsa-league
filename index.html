@@ -57,6 +57,21 @@ select,input[type=text],input[type=number]{background:var(--surface);border:1px 
 .wi-partner{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--fg,#000) 4%,transparent)}
 .hb-cmedit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-radius:8px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:13.5px}
 .hb-force{margin:4px 0 2px;font-size:12.5px}.hb-force summary{cursor:pointer;color:var(--muted,#777);font-weight:600}.hb-force-in{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.po-br{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:14px;align-items:center;overflow-x:auto}
+.po-col{display:grid;gap:12px}.po-col h3{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.04em}.po-col h3 small{display:block;font-size:11px;font-weight:500;opacity:.65;text-transform:none;letter-spacing:0}
+.po-mid{align-content:space-around;min-height:100%}
+.po-m{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:3px;background:var(--surface,transparent)}.po-bye{opacity:.85;border-style:dashed}
+.po-t{display:flex;gap:6px;align-items:center;padding:4px 6px;border-radius:6px;font-size:14px}.po-t.won{font-weight:800;background:color-mix(in srgb,#2a9d4b 14%,transparent)}.po-t.lost{opacity:.55}.po-t.me{outline:1px solid var(--accent)}
+.po-sd{min-width:18px;font-weight:800;opacity:.7;text-align:right}.po-nm{flex:1;display:flex;flex-direction:column;line-height:1.15}.po-nm small{font-size:11px;opacity:.6}.po-w{min-width:16px;text-align:center}
+.po-gs{display:flex;gap:4px;flex-wrap:wrap;padding:2px 4px;font-size:11.5px}.po-g{font:inherit;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}.po-g.fin{background:color-mix(in srgb,var(--fg,#000) 6%,transparent)}
+.po-ph{padding:12px 8px;text-align:center;font-size:12.5px}.po-cup{border:2px solid #d9a91c;background:#f3c64a;color:#3a2a00;border-radius:10px;padding:18px 10px;text-align:center;font-weight:800;display:flex;gap:8px;align-items:center;justify-content:center;flex-direction:column}
+.po-champ{padding:12px 16px;border-radius:10px;background:#f3c64a;color:#3a2a00;font-size:17px;margin:0 0 12px;display:flex;gap:8px;align-items:center}
+.po-fs tr.p1 td:first-child{background:#f3c64a;color:#3a2a00;font-weight:800}.po-fs tr.p2 td:first-child{background:#c9ccd1;color:#222;font-weight:800}.po-fs tr.p3 td:first-child{background:#b5651d;color:#fff;font-weight:800}
+.po-seedsel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}.po-seedsel label{display:flex;gap:6px;align-items:center;font-weight:700}
+.tp-link{cursor:pointer}.tp-link:hover{text-decoration:underline}
+.as-rules ol{margin:0 0 8px;padding-left:20px;line-height:1.6}.as-add{display:flex;gap:8px;flex-wrap:wrap}.as-add select{flex:1;min-width:200px}
+tr.as-in td{background:color-mix(in srgb,#2a9d4b 9%,transparent)}.as-gms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:6px}.as-gms label{display:flex;gap:6px;align-items:center;font-size:13px}.as-gms input{flex:1;min-width:0}
+@media(max-width:700px){.po-br{grid-template-columns:1fr}.po-mid{min-height:0}}
 .hb-autolock{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 12px}.hb-autolock label{display:flex;gap:8px;align-items:center;font-size:13px;white-space:nowrap}.hb-autolock input{flex:1;min-width:0}
 .gm-botsheet{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:8px 2px 0;font-size:13px}.btn-file{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;font-size:13.5px;background:var(--surface2,transparent)}.btn-file:hover{border-color:var(--accent)}
 .at-cta .pad{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -664,6 +679,8 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
     <button class="tab" role="tab" data-tab="hm" aria-selected="false" hidden>Matchups</button>
     <button class="tab" role="tab" data-tab="hr" aria-selected="false" hidden>Rosters</button>
     <button class="tab" role="tab" data-tab="hs" aria-selected="false" hidden>Standings</button>
+    <button class="tab" role="tab" data-tab="po" aria-selected="false" hidden>Playoffs</button>
+    <button class="tab" role="tab" data-tab="as" aria-selected="false" hidden>All-Stars</button>
     <button class="tab" role="tab" data-tab="ht" aria-selected="false" hidden>Trades</button>
     <button class="tab" role="tab" data-tab="fa" aria-selected="false" hidden>Free Agents</button>
     <button class="tab" role="tab" data-tab="news" aria-selected="false" hidden>News</button>
@@ -761,6 +778,8 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
   <section id="tab-hm" hidden><div id="hv_hm"></div></section>
   <section id="tab-hr" hidden><div id="hv_hr"></div></section>
   <section id="tab-hs" hidden><div id="hv_hs"></div></section>
+  <section id="tab-po" hidden><div id="hv_po"></div></section>
+  <section id="tab-as" hidden><div id="hv_as"></div></section>
   <section id="tab-ht" hidden><div id="hv_ht"></div></section>
   <section id="tab-fa" hidden><div id="hv_fa"></div></section>
   <section id="tab-news" hidden><div id="hv_news"></div></section>
@@ -2052,8 +2071,8 @@ document.addEventListener('click', e => {
 });
 function showTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
-  ['draft', 'board', 'rosters', 'trades', 'watch', 'season', 'hub', 'hl', 'hm', 'hr', 'hs', 'ht', 'fa', 'news', 'stats', 'hsim', 'bx', 'cm', 'history', 'setup', 'team', 'autoteam'].forEach(n => { const el = $('#tab-' + n); if (el) el.hidden = n !== name; });
-  if (['hub', 'hl', 'hm', 'hr', 'hs', 'ht', 'fa', 'news', 'stats', 'hsim', 'bx', 'cm', 'setup', 'team', 'autoteam'].includes(name) && typeof renderHub === 'function') { hubStart(); renderHub(); }
+  ['draft', 'board', 'rosters', 'trades', 'watch', 'season', 'hub', 'hl', 'hm', 'hr', 'hs', 'ht', 'fa', 'news', 'stats', 'hsim', 'bx', 'cm', 'history', 'setup', 'team', 'autoteam', 'po', 'as'].forEach(n => { const el = $('#tab-' + n); if (el) el.hidden = n !== name; });
+  if (['hub', 'hl', 'hm', 'hr', 'hs', 'ht', 'fa', 'news', 'stats', 'hsim', 'bx', 'cm', 'setup', 'team', 'autoteam', 'po', 'as'].includes(name) && typeof renderHub === 'function') { hubStart(); renderHub(); }
   if (name === 'history' && typeof renderHistory === 'function') renderHistory();
   if (name === 'rosters') renderRostersTab();
   if (name === 'board') { try { if (typeof hubStart === 'function') hubStart(); } catch (e) {} if (typeof dbRender === 'function') dbRender(); }
@@ -4282,7 +4301,7 @@ function h2hGames() {
     const lo = m.w === m.a ? m.b : m.a;
     for (const x of String(m.score || '').split(/\s*[,.]\s*/)) { const q = x.match(/^(\d+)-(\d+)$/); if (!q) continue; g.push({ s: +s, tag: 'S' + s + ' · ' + rd[k], a: m.w, b: lo, as: +q[1], bs: +q[2], po: true, ord: +s * 1000 + 100 + (k === 'wc' ? 0 : k === 'semi' ? 1 : 2) }); }
   }
-  try { if (typeof HB_GAMES !== 'undefined') for (const x of HB_GAMES) { const sc = HB.scores[x.gid]; if (sc && sc.status === 'final' && sc.as != null && sc.hs != null) g.push({ s: 6, tag: 'S6 · Wk ' + x.wk, a: x.away, b: x.home, as: +sc.as, bs: +sc.hs, ord: 6000 + x.wk }); } } catch (e) {}
+  try { if (typeof HB_GAMES !== 'undefined') for (const x of HB_GAMES) { const sc = HB.scores[x.gid]; if (sc && sc.status === 'final' && sc.as != null && sc.hs != null) g.push({ s: 6, po: !!x.po, tag: 'S6 · ' + (x.po ? poLabel(x) : 'Wk ' + x.wk), a: x.away, b: x.home, as: +sc.as, bs: +sc.hs, ord: 6000 + x.wk }); } } catch (e) {}
   return g.filter(x => x.as !== x.bs);
 }
 function renderH2H() {
@@ -5273,7 +5292,7 @@ function hbBuilt(team, lu, wk) { lu = lu || hbLineup(team, wk); const r = hbProf
 const HB_PO_TEAMS = 6, HB_PO_BYE = 2;
 function hbPlayoff(rows) {
   const left = {}; TEAMS.forEach(t => left[t] = 0);
-  for (const g of HB_GAMES) { const s = HB.scores[g.gid]; if (s && s.status === 'final' && s.as != null && s.hs != null) continue; left[g.away]++; left[g.home]++; }
+  for (const g of HB_GAMES) { if (g.po) continue; const s = HB.scores[g.gid]; if (s && s.status === 'final' && s.as != null && s.hs != null) continue; left[g.away]++; left[g.home]++; }
   const R = rows.map(r => ({ t: r.t, w: r.w, l: r.l, left: left[r.t], max: r.w + left[r.t], pct: r.pct, diff: r.diff, gb: r.gb, rs: r.rs, ra: r.ra }));
   const kth = (t, k, key) => { const o = R.filter(x => x.t !== t).map(x => x[key]).sort((a, b) => b - a); return o[k - 1] == null ? -1 : o[k - 1]; };
   const outcome = (x, slots) => { // clinched / eliminated / magic wins for a top-N finish
@@ -5285,7 +5304,7 @@ function hbPlayoff(rows) {
   R.forEach(x => { x.po = outcome(x, HB_PO_TEAMS); });
   /* byes: win the conference (conference record). Clinched only when no conference rival can catch up, ties counted as still alive */
   const cleft = {}; TEAMS.forEach(t => cleft[t] = 0);
-  for (const g of HB_GAMES) { const s = HB.scores[g.gid]; if (s && s.status === 'final' && s.as != null && s.hs != null) continue; if (hbConfOf(g.away) && hbConfOf(g.away) === hbConfOf(g.home)) { cleft[g.away]++; cleft[g.home]++; } }
+  for (const g of HB_GAMES) { if (g.po) continue; const s = HB.scores[g.gid]; if (s && s.status === 'final' && s.as != null && s.hs != null) continue; if (hbConfOf(g.away) && hbConfOf(g.away) === hbConfOf(g.home)) { cleft[g.away]++; cleft[g.home]++; } }
   const cw = {}; rows.forEach(r => cw[r.t] = r.cw || 0);
   R.forEach(x => { const c = hbConfOf(x.t), riv = c ? HB_CONF[c].filter(t => t !== x.t) : [];
     const clinched = riv.length > 0 && riv.every(t => cw[t] + cleft[t] < cw[x.t]), out = riv.some(t => cw[t] > cw[x.t] + cleft[x.t]);
@@ -5323,7 +5342,7 @@ async function hbBackup() {
 /* League tiebreakers (overall and conference): 1 head to head, 2 run differential, 3 run differential in games between
    the tied teams, 4 coin flip. When a step splits a group, each smaller group that is still tied starts over at step 1.
    The coin flip is a fixed random draw per season and group, so it does not change between visits. */
-function hbTieGames(set) { const out = []; for (const g of HB_GAMES) { if (!set.has(g.away) || !set.has(g.home)) continue; const s = HB.scores[g.gid]; if (!s || s.status !== 'final' || s.as == null || s.hs == null) continue; out.push([g.away, g.home, +s.as, +s.hs]); } return out; }
+function hbTieGames(set) { const out = []; for (const g of HB_GAMES) { if (g.po) continue; if (!set.has(g.away) || !set.has(g.home)) continue; const s = HB.scores[g.gid]; if (!s || s.status !== 'final' || s.as == null || s.hs == null) continue; out.push([g.away, g.home, +s.as, +s.hs]); } return out; }
 const hbCoin = (t, grp) => { let h = 2166136261; for (const ch of ((typeof RB !== 'undefined' && RB.cur) || 6) + '|' + grp.map(r => r.t).sort().join(',') + '|' + t) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 function hbBreakTie(grp) {
   if (grp.length < 2) return grp;
@@ -5364,7 +5383,7 @@ function hbSeedOrder(rows) {
 }
 function hbStandings() {
   const rec = {}; TEAMS.forEach(t => rec[t] = { t, w: 0, l: 0, rs: 0, ra: 0, cw: 0, cl: 0, hist: [] });
-  for (const g of HB_GAMES) { const s = HB.scores[g.gid]; if (!s || s.status !== 'final' || s.as == null || s.hs == null) continue;
+  for (const g of HB_GAMES) { if (g.po) continue; const s = HB.scores[g.gid]; if (!s || s.status !== 'final' || s.as == null || s.hs == null) continue;
     const a = rec[g.away], h = rec[g.home], aw = s.as > s.hs; a.rs += s.as; a.ra += s.hs; h.rs += s.hs; h.ra += s.as;
     if (aw) { a.w++; h.l++; } else { h.w++; a.l++; } a.hist.push(aw ? 'W' : 'L'); h.hist.push(aw ? 'L' : 'W');
     if (hbConfOf(g.away) === hbConfOf(g.home)) { if (aw) { a.cw++; h.cl++; } else { h.cw++; a.cl++; } } }
@@ -5492,7 +5511,7 @@ function hbCard(g) {
   const s = HB.scores[g.gid], st = s ? s.status : 'scheduled';
   const pill = st === 'live' ? `<span class="hb-pill live">LIVE${s.inn ? ' · ' + esc(s.inn) : ''}</span>` : st === 'final' ? `<span class="hb-pill">${esc(hbFinTxt(s).toUpperCase())}</span>` : '<span class="hb-pill dim">UPCOMING</span>';
   const k = st === 'final' ? null : hbProj(g);
-  return `<article class="hb-game"><div class="hb-head" data-gm="open" data-g="${g.gid}" role="button" tabindex="0" title="Open the game page"><span>Week ${g.wk} · Game ${g.gid.slice(g.gid.indexOf('g') + 1)}</span>${pill}</div>${hbPlayedOrder(g, s).map(k => hbSide(g, k, s)).join('')}
+  return `<article class="hb-game"><div class="hb-head" data-gm="open" data-g="${g.gid}" role="button" tabindex="0" title="Open the game page"><span>${g.po ? '🏆 ' + esc(poLabel(g)) : 'Week ' + g.wk + ' · Game ' + g.gid.slice(g.gid.indexOf('g') + 1)}</span>${pill}</div>${hbPlayedOrder(g, s).map(k => hbSide(g, k, s)).join('')}
    ${st === 'final' || st === 'live' ? '' : `<div class="hb-proj" data-hbproj="${g.gid}">${k ? hbProjHtml(g, k) : '<span class="note">Set both lineups to see a projection.</span>'}</div>`}
    ${hbStad(g, s)}${hbCardLus(g, s)}<div class="hb-st" style="display:flex;gap:6px;flex-wrap:wrap"><button class="hb-mini primary" data-gm="open" data-g="${g.gid}">Game page</button><button class="hb-mini" data-hb="lineups" data-g="${g.gid}">Lineups</button>${s && (s.box || s.line) ? `<button class="hb-mini" data-hb="box" data-g="${g.gid}">Box score</button>` : ''}${s && st === 'final' && hbAdmin() ? `<button class="hb-mini" data-hbflip="${g.gid}" title="Commissioner: flip which team is shown as batting first, if this game was imported the wrong way round">⇅ Batting order</button>` : ''}</div></article>`;
 }
@@ -5771,6 +5790,7 @@ function hbCommishView() {
     <label class="hb-f">Exact close time<input type="datetime-local" id="hbDeadlineAt" value="${(() => { const at = hbDeadlineAt(); if (!at) return ''; const d = new Date(at - new Date(at).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); })()}"></label>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="${HB.cfg && HB.cfg.locked ? '' : 'primary'}" data-hb="lock">${HB.cfg && HB.cfg.locked ? 'Unlock lineups' : 'Lock lineups for week ' + w}</button><button data-hb="closetrades">${HB.cfg && HB.cfg.tradesClosed ? 'Reopen trades' : 'Close trades now'}</button></div>
     ${(() => { const bad = TEAMS.map(t => { const sn = HB.snaps[hbSnap(w, t)]; return sn && sn.bad && sn.bad.length ? `<li><b>${esc(t)}</b>: ${sn.bad.map(id => esc(P[id] ? P[id].name : String(id))).join(', ')}</li>` : ''; }).join(''); return bad ? `<div class="hb-lockflag"><b>⚠ Week ${w} lineups locked with an empty spot (player traded away)</b><ul>${bad}</ul><span class="note">The rest of each lineup was locked as the coach saved it. To fill a spot: My Lineup in Commish mode, pick the team, fill it and save.</span></div>` : ''; })()}
+    <div class="hb-lockflag" style="border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)"><b>🏆 Playoffs</b> ${poCfg() && poCfg().on ? `are on (weeks ${PO_WK.wc} to ${PO_WK.fin}). Seeds: ${poSeeds().map((t, i) => '#' + (i + 1) + ' ' + esc(t)).join(', ')}. <button class="hb-mini" data-po="tab">Open the bracket</button>` : `haven't started. <button class="hb-mini primary" data-po="tab">Review seeds and start the playoffs</button>`}</div>
     <div><button data-luall="1">Check every game's lineup against its box score</button></div>
     <div class="note">Locked copies saved: ${HB_WEEKS.filter(x => x <= w + 1).map(x => { const n = TEAMS.filter(t => HB.snaps[hbSnap(x, t)]).length; return n ? `week ${x}: <b>${n}/${TEAMS.length}</b>` : ''; }).filter(Boolean).join(' · ') || 'none yet'}</div>
     <b>Auto-lock</b><div class="hb-autolock">${HB_WEEKS.filter(x => x >= w).map(x => { const at = hbAutoAt(x), dn = HB.cfg && HB.cfg.autoDone && HB.cfg.autoDone[x]; return `<label>Week ${x}<input type="datetime-local" data-autolock="${x}" value="${at ? new Date(at - new Date(at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''}">${dn ? '<span class="chip g">locked</span>' : ''}</label>`; }).join('')}</div>
@@ -5796,7 +5816,7 @@ function hbCmTrade() {
 }
 function renderAdmin() { const el = $('#hbAdmin'); if (!el) return; if (el.contains(document.activeElement) && document.activeElement.closest && document.activeElement.closest('.rbp') && /INPUT|SELECT/.test(document.activeElement.tagName) && !renderAdmin.force) return; const h = hbAdminHtml(); el.hidden = !h; el.innerHTML = h;
   let r = document.getElementById('hbReset'); if (!r) { r = document.createElement('div'); r.id = 'hbReset'; const t = document.getElementById('tab-setup'); if (t) t.appendChild(r); } if (r && !(document.activeElement && r.contains(document.activeElement))) r.innerHTML = hbResetHtml(); }
-function hbRef(x) { if (x.gid && HB_GAMES.find(g => g.gid === x.gid)) return HB_GAMES.find(g => g.gid === x.gid); const ci = s => String(s || '').toLowerCase(), wk = +x.wk; return HB_GAMES.find(g => (!wk || g.wk === wk) && ci(g.away) === ci(x.away) && ci(g.home) === ci(x.home)); }
+function hbRef(x) { if (x.gid && HB_GAMES.find(g => g.gid === x.gid)) return HB_GAMES.find(g => g.gid === x.gid); const ci = s => String(s || '').toLowerCase(), wk = +x.wk; const all = HB_GAMES.filter(g => (!wk || g.wk === wk) && ci(g.away) === ci(x.away) && ci(g.home) === ci(x.home)); return all.length > 1 && all.every(g => g.po) ? (all.find(g => !gmFin(HB.scores[g.gid])) || all[all.length - 1]) : all[0]; }
 /* ---- bot feed / paste importer: reads the Game Stats Generator layout (tab-separated rows) or JSON ---- */
 const HB_GCOL = ['gameID', 'season', 'week', 'game', 'field', 'time', 'homeTeam', 'awayTeam', 'winningTeam', 'losingTeam', 'inningsPlayed', 'home1', 'home2', 'home3', 'home4', 'home5', 'home6', 'home7', 'home8', 'home9', 'homeE', 'homeRuns', 'away1', 'away2', 'away3', 'away4', 'away5', 'away6', 'away7', 'away8', 'away9', 'awayE', 'awayRuns'];
 const HB_PCOL = ['gameID', 'season', 'week', 'game', 'player', 'team', 'opponent', 'AB', '1B', '2B', '3B', 'HR', 'RBI', 'BB', 'SO', 'Sexy Play', 'Buddy Catch', 'Buddy Toss', 'Errors', 'Outs', 'Appearances', 'Starts', 'IP', 'Win', 'Loss', 'Save', 'Blown Save', 'K', 'Walks', 'Hits Allowed', 'Earned Runs', 'Game Score', 'Game MVP'];
@@ -5930,7 +5950,7 @@ async function hbBotImport(txt, who) {
     let g = hbRef({ gid: x.gid, wk: x.wk, away: x.away || (x.pair && x.pair[0]), home: x.home || (x.pair && x.pair[1]) }), flip = false;
     // the game on the field picks its own home and away; the league schedule is what counts. Match the same two teams in either order.
     if (!g && !x.gid && x.away && x.home) { const g2 = hbRef({ wk: x.wk, away: x.home, home: x.away }); if (g2) { g = g2; flip = true; } }
-    if (!g && x.pair) { const c2 = HB_GAMES.filter(y => (!x.wk || y.wk === x.wk) && ((y.away === x.pair[0] && y.home === x.pair[1]) || (y.home === x.pair[0] && y.away === x.pair[1]))); if (c2.length > 1) { log.push(`${x.pair[0]} and ${x.pair[1]} play more than once. Put the week in the paste (the Week cell under Season).`); continue; } g = c2[0] || null; }
+    if (!g && x.pair) { const c2 = HB_GAMES.filter(y => (!x.wk || y.wk === x.wk) && ((y.away === x.pair[0] && y.home === x.pair[1]) || (y.home === x.pair[0] && y.away === x.pair[1]))); if (c2.length > 1 && c2.every(y => y.po)) { g = c2.find(y => !gmFin(HB.scores[y.gid])) || null; if (!g) { log.push(`Every game of the ${x.pair[0]} and ${x.pair[1]} series already has a final score. Use Edit box score to change one.`); continue; } } else if (c2.length > 1) { log.push(`${x.pair[0]} and ${x.pair[1]} play more than once. Put the week in the paste (the Week cell under Season).`); continue; } g = c2[0] || null; }
     if (g && x.away && x.home && x.away === g.home && x.home === g.away) flip = true;
     if (!g) { const bad = (x.pair || [x.away, x.home]).filter(t => t && !TEAMS.includes(t)); log.push(`No game found for ${x.away || (x.pair && x.pair[0]) || '?'} vs ${x.home || (x.pair && x.pair[1]) || '?'} (week ${x.wk || '?'}).${bad.length ? ' ' + bad.join(' and ') + ' is not a team name on this site. If a team was renamed, record the rebrand in Setup first.' : ''}`); continue; }
     if (flip) log.push(`The sheet lists ${x.away || x.pair[0]} as ${x.away ? 'away' : 'a team'} but the schedule has ${g.away} at ${g.home}. Everything was recorded the schedule's way.`);
@@ -5972,7 +5992,7 @@ function hbDrawLottery() {
 
 /* ---- season sim: finished games stay as they are, the rest are simulated from each team's lineup for that week ---- */
 function hbSimRun(n) {
-  const rem = HB_GAMES.filter(g => { const s = HB.scores[g.gid]; return !(s && s.status === 'final' && s.as != null && s.hs != null); });
+  const rem = HB_GAMES.filter(g => { if (g.po) return false; const s = HB.scores[g.gid]; return !(s && s.status === 'final' && s.as != null && s.hs != null); });
   const base = hbStandings(), pr = rem.map(g => { const k = hbProj(g); return k ? k.hw : 0.5; });
   const conf = t => hbConfOf(t), acc = {}; TEAMS.forEach(t => acc[t] = { w: 0, best: 0, bot4: 0, cbest: 0, pk: new Array(10).fill(0) });
   for (let it = 0; it < n; it++) {
@@ -5987,7 +6007,7 @@ function hbSimRun(n) {
   return { rows, n, left: rem.length };
 }
 function hbSimOnce() {
-  const rem = HB_GAMES.filter(g => { const s = HB.scores[g.gid]; return !(s && s.status === 'final' && s.as != null && s.hs != null); }), w = {}, l = {};
+  const rem = HB_GAMES.filter(g => { if (g.po) return false; const s = HB.scores[g.gid]; return !(s && s.status === 'final' && s.as != null && s.hs != null); }), w = {}, l = {};
   hbStandings().forEach(r => { w[r.t] = r.w; l[r.t] = r.l; });
   const out = rem.map(g => { const k = hbProj(g), hw = Math.random() < (k ? k.hw : .5); hw ? (w[g.home]++, l[g.away]++) : (w[g.away]++, l[g.home]++); return { g, hw }; });
   return { w, l, out };
@@ -6116,10 +6136,11 @@ function hbLineups(gid) {
 }
 
 /* ---- shell: renders whichever season tab is open ---- */
-const HB_VIEWS = { hl: hbLineupView, hm: hbMatchups, hr: hbRostersView, hs: hbStandingsView, ht: hbTrades, hsim: hbSimView, cm: hbCommishView, bx: hbBxView };
+const HB_VIEWS = { hl: hbLineupView, hm: hbMatchups, hr: hbRostersView, hs: hbStandingsView, ht: hbTrades, hsim: hbSimView, cm: hbCommishView, bx: hbBxView, po: () => poView(), as: () => asView() };
 const HB_SUBMAP = { lineup: 'hl', matchups: 'hm', rosters: 'hr', standings: 'hs', trades: 'ht' };
 const hbActiveTab = () => { const b = document.querySelector('.tabs .tab[aria-selected=true]'); return b ? b.dataset.tab : null; };
 function renderHub() {
+  try { poSync(); } catch (e) { console.warn('playoffs', e); }
   HB.rn = null; const tab = hbActiveTab();
   const tb = document.querySelector('.tab[data-tab=ht]'); if (tb) tb.textContent = 'Trades' + (hbPending().length ? ' (' + hbPending().length + ')' : '');
   if (tab === 'setup') { renderAdmin(); return; }
@@ -6137,7 +6158,7 @@ function hbAfter(view) {
 function hbSched() { HB.rn = null; clearTimeout(hbSched.t); hbSched.t = setTimeout(() => { const tab = hbActiveTab(); if (tab === 'history' && typeof renderHistory === 'function' && typeof HS !== 'undefined' && HS.s === (RB.cur || 6)) { try { renderHistory(); } catch (e) {} return; } if (tab === 'board' && typeof dbRender === 'function') { dbRender(); return; } if (!(HB_VIEWS[tab] || tab === 'hub' || tab === 'setup')) return; const m = $('#hbModal'); if (m && !m.hidden) return; const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.closest('#hubView,#hbAdmin,#tab-hl,#tab-hm,#tab-hr,#tab-hs,#tab-ht,#tab-hsim,#tab-cm,#tab-bx,#tab-stats,#tab-fa') && !ae.matches('[data-hbtr]')) return; renderHub(); }, 80); }
 function hubStart() {
   if (HB.started || !LV.db) return; HB.started = true; const db = LV.db;
-  const on = (path, f, col) => (col ? db.collection(path) : db.doc(path)).onSnapshot(s => { f(s); hbSched(); }, dbErr);
+  const on = (path, f, col) => (col ? db.collection(path) : db.doc(path)).onSnapshot(s => { f(s); try { poSync(); } catch (e) { console.warn('playoffs', e); } hbSched(); }, dbErr);
   on('season/config', s => { HB.cfg = s.exists ? s.data() : null; try { ST_BASE = null; } catch (e) {} HB.lottery = HB.cfg && HB.cfg.lottery || null; });
   on('season/rosters', s => HB.frozen = s.exists ? s.data() : null);
   on('sstlog', s => { const n0 = HB.tlogLoaded ? HB.tlog.length : null; HB.tlogLoaded = true; HB.tlog = s.docs.map(d => d.data()).filter(x => x && x.legs); if (n0 != null && HB.tlog.length > n0 && typeof Snd !== 'undefined') { Snd.play('trade'); const t = HB.tlog.slice().sort((x, y) => (y.t || 0) - (x.t || 0))[0]; if (t && t.teams) toast('Trade complete: ' + t.teams.join(' / '), 'good'); } }, 1);
@@ -6212,7 +6233,7 @@ document.addEventListener('change', e => {
 });
 
 /* ---- tab layout: before the draft ends the draft tabs stay; after it the season tabs replace them ---- */
-const HB_POST = ['hl', 'hm', 'hr', 'hs', 'ht', 'fa', 'news', 'stats', 'hsim', 'bx', 'history', 'board', 'cm', 'setup'], HB_PRE = ['draft', 'board', 'rosters', 'trades', 'news', 'stats', 'hub', 'history', 'setup'];
+const HB_POST = ['hl', 'hm', 'hr', 'hs', 'po', 'as', 'ht', 'fa', 'news', 'stats', 'hsim', 'bx', 'history', 'board', 'cm', 'setup'], HB_PRE = ['draft', 'board', 'rosters', 'trades', 'news', 'stats', 'hub', 'history', 'setup'];
 let hbDoneWas = null;
 function hbLayout() {
   hbSetupTag();
@@ -6348,7 +6369,7 @@ const nwGrade = d => { try { return tradeGrade(d); } catch (e) { return 'C'; } }
 function nwScoreTs(s, g) { return s.t || s.t2 || 0; }
 function nwGames() { // final games with scores, oldest week first
   const out = [];
-  for (const g of HB_GAMES) { const s = HB.scores && HB.scores[g.gid]; if (!s || s.status !== 'final' || s.as == null || s.hs == null || s.as === s.hs) continue; out.push({ g, s, wk: g.wk, away: g.away, home: g.home, as: s.as, hs: s.hs }); }
+  for (const g of HB_GAMES) { if (g.po) continue; const s = HB.scores && HB.scores[g.gid]; if (!s || s.status !== 'final' || s.as == null || s.hs == null || s.as === s.hs) continue; out.push({ g, s, wk: g.wk, away: g.away, home: g.home, as: s.as, hs: s.hs }); }
   return out;
 }
 function nwRecords(upToWk) { // records, runs and run differential through a week (inclusive)
@@ -7480,7 +7501,7 @@ function stTeamRows(sr, which) {
     ST_ONM.forEach(f => { if (r[f] != null) o[f] = (o[f] || 0) + stN(r[f]); });
   }
   const rs = {}; // runs from the posted scores of the live season
-  try { for (const g of HB_GAMES) { const sc = HB.scores[g.gid]; if (!sc || sc.status !== 'final' || sc.as == null || sc.hs == null) continue; for (const [t, f, a] of [[g.away, +sc.as, +sc.hs], [g.home, +sc.hs, +sc.as]]) { const x = rs[t] || (rs[t] = { f: 0, a: 0 }); x.f += f; x.a += a; } } } catch (e) {}
+  try { for (const g of HB_GAMES) { if (g.po) continue; const sc = HB.scores[g.gid]; if (!sc || sc.status !== 'final' || sc.as == null || sc.hs == null) continue; for (const [t, f, a] of [[g.away, +sc.as, +sc.hs], [g.home, +sc.hs, +sc.as]]) { const x = rs[t] || (rs[t] = { f: 0, a: 0 }); x.f += f; x.a += a; } } } catch (e) {}
   const fin = (o, opsBase) => {
     o.G = o.gmax; if (!o.gsAny) o.GSc = null; const d = stDerive(o);
     d.AGS = o.gsAny && o.gsG ? o.GSc / o.gsG : null; d.WP = o.W + o.L > 0 ? o.W / (o.W + o.L) : null;
@@ -7951,7 +7972,7 @@ function atTeam(t, wk) {
 function atExport(g) {
   const m = HB.maps[g.gid] || {}, tod = m.pick ? (HB_NO_TOD.has(m.pick) ? null : (m.tod || hbTodOf(g.gid) || null)) : null;
   return { format: 'dsa-autoteam/1', season: (RB.cur || 6), week: g.wk, game: g.gid, stadium: m.pick ? (AT_STADIUM[m.pick] || m.pick) : null, time: tod,
-    rules: { innings: 7 }, away: atTeam(g.away, g.wk), home: atTeam(g.home, g.wk), published: new Date().toISOString() };
+    rules: { innings: g.po ? 9 : 7 }, away: atTeam(g.away, g.wk), home: atTeam(g.home, g.wk), published: new Date().toISOString() };
 }
 async function atPublish(wk, quiet) {
   const gs = HB_GAMES.filter(g => g.wk === wk); let n = 0; const bad = [];
@@ -8167,13 +8188,220 @@ document.addEventListener('change', e => { const t = e.target; if (!t || !t.data
   if (t.dataset.wif) { WI.f = t.value; const r = $('#wiRes'); if (r) r.innerHTML = wiResults(); }
   else if (t.dataset.wito) { WI.to[+t.dataset.wito] = t.value || null; wiSave(); renderHub(); }
   else if (t.dataset.witeam) { HB.wteam = t.value; HE.team = null; renderHub(); } });
+/* ============ PLAYOFFS: 6 teams. Conference winners are seeds 1-2 with byes; next 4 by record are 3-6.
+   Wild card (week 11, one game): 4 v 5 and 3 v 6. Semifinals (week 12, best of 3): 1 v the 4/5 winner, 2 v the 3/6 winner.
+   Finals (week 13, best of 5). Higher seed is home in every game. Every playoff game is 9 innings. ============ */
+const PO_WK = { wc: 11, semi: 12, fin: 13 };
+const PO_RD = { wa: ['Wild card', 1, PO_WK.wc], wb: ['Wild card', 1, PO_WK.wc], sa: ['Semifinal', 3, PO_WK.semi], sb: ['Semifinal', 3, PO_WK.semi], f: ['Finals', 5, PO_WK.fin] };
+const poCfg = () => (HB.cfg && HB.cfg.po) || null;
+const poSeedsNow = () => hbSeedOrder(hbStandings()).slice(0, 6).map(r => r.t);
+const poSeeds = () => { const c = poCfg(); return c && c.on && Array.isArray(c.seeds) && c.seeds.length === 6 ? c.seeds : poSeedsNow(); };
+const poRegLeft = () => HB_GAMES.filter(g => !g.po && !gmFin(HB.scores[g.gid])).length;
+function poLabel(g) { if (!g.po) return 'Week ' + g.wk; const [rd, best] = PO_RD[g.po.key] || ['Playoffs', 1]; return rd + (best > 1 ? ' · game ' + g.po.n : '') + ' · #' + g.po.hs + ' v #' + g.po.ls; }
+function poWin(g) { const s = HB.scores[g.gid]; return s && s.status === 'final' && s.as != null && s.hs != null && s.as !== s.hs ? (s.as > s.hs ? g.away : g.home) : null; }
+// one series: games appear as they are needed (game 3 of a best of 3 only at 1-1, and so on)
+function poSeries(key, hi, lo, seeds) {
+  const [rd, best, wk] = PO_RD[key], need = Math.ceil(best / 2), w = { [hi]: 0, [lo]: 0 }, games = [];
+  const hs = seeds.indexOf(hi) + 1, ls = seeds.indexOf(lo) + 1;
+  for (let n = 1; n <= best; n++) {
+    if (n > need && (games.some(g => !poWin(g)) || w[hi] >= need || w[lo] >= need)) break;
+    const g = { gid: 'p' + key + n, wk, away: lo, home: hi, po: { key, n, best, hs, ls } }; games.push(g);
+    const x = poWin(g); if (x) w[x]++;
+    if (w[hi] >= need || w[lo] >= need) break;
+  }
+  const winner = w[hi] >= need ? hi : w[lo] >= need ? lo : null;
+  return { key, rd, best, wk, hi, lo, hs, ls, w, games, winner, loser: winner ? (winner === hi ? lo : hi) : null };
+}
+function poBracket() {
+  const s = poSeeds(), on = !!(poCfg() && poCfg().on), out = { seeds: s, on, wa: null, wb: null, sa: null, sb: null, f: null };
+  if (s.length < 6) return out;
+  const ser = (k, a, b) => { const hi = s.indexOf(a) < s.indexOf(b) ? a : b; return poSeries(k, hi, hi === a ? b : a, s); };
+  out.wa = ser('wa', s[3], s[4]); out.wb = ser('wb', s[2], s[5]);
+  if (out.wa.winner) out.sa = ser('sa', s[0], out.wa.winner);
+  if (out.wb.winner) out.sb = ser('sb', s[1], out.wb.winner);
+  if (out.sa && out.sb && out.sa.winner && out.sb.winner) out.f = ser('f', out.sa.winner, out.sb.winner);
+  out.champ = out.f && out.f.winner; return out;
+}
+// keep the league schedule in step with the bracket (only once the commissioner starts the playoffs)
+function poSync() {
+  if (typeof HB === 'undefined' || !HB.scores) return;
+  for (let i = HB_GAMES.length - 1; i >= 0; i--) if (HB_GAMES[i].po) HB_GAMES.splice(i, 1);
+  for (let i = HB_WEEKS.length - 1; i >= 0; i--) if (HB_WEEKS[i] >= PO_WK.wc) HB_WEEKS.splice(i, 1);
+  if (!(poCfg() && poCfg().on)) return;
+  const b = poBracket(); ['wa', 'wb', 'sa', 'sb', 'f'].forEach(k => { if (b[k]) HB_GAMES.push(...b[k].games); });
+  HB_WEEKS.push(PO_WK.wc, PO_WK.semi, PO_WK.fin);
+}
+// final standings: 1st, 2nd, 3rd (semifinal losers), 5th (wild-card losers), then 7th-10th by regular-season record
+function poFinish(b) {
+  const reg = hbSeedOrder(hbStandings()).map(r => r.t), place = {};
+  if (b.champ) { place[b.champ] = '1st'; place[b.f.loser] = '2nd'; }
+  [b.sa, b.sb].forEach(x => { if (x && x.loser) place[x.loser] = '3rd'; }); [b.wa, b.wb].forEach(x => { if (x && x.loser) place[x.loser] = '5th'; });
+  const out = reg.filter(t => !b.seeds.includes(t)); out.forEach((t, i) => place[t] = (7 + i) + 'th');
+  return place;
+}
+function poTeamRow(t, seed, wins, best, win) {
+  if (!t) return `<div class="po-t tbd"><span class="po-sd"></span><span class="po-nm note">${seed ? '#' + seed : 'TBD'}</span></div>`;
+  const st = hbStandings().find(r => r.t === t) || {};
+  return `<div class="po-t${win === t ? ' won' : win ? ' lost' : ''}${hbMe() === t ? ' me' : ''}"><span class="po-sd">${seed}</span>${hbLogo(t)}<span class="po-nm"><span class="tp-link" data-tpo="${esc(t)}">${esc(t)}</span><small>${st.w || 0}-${st.l || 0}</small></span>${best > 1 || wins != null ? `<b class="po-w">${wins != null ? wins : ''}</b>` : ''}</div>`;
+}
+function poBox(x, ph) {
+  if (!x) return `<div class="po-m"><div class="po-ph note">${ph}</div></div>`;
+  const chips = x.games.map(g => { const s = HB.scores[g.gid], f = poWin(g); return `<button class="po-g${f ? ' fin' : ''}" data-gm="open" data-g="${g.gid}" title="${esc(poLabel(g))}">${x.best > 1 ? 'G' + g.po.n + ' ' : ''}${f ? (s.as > s.hs ? s.as + '-' + s.hs : s.hs + '-' + s.as) + ' ' + esc(f.split(' ').map(w => w[0]).join('')) : 'open'}</button>`; }).join('');
+  return `<div class="po-m">${poTeamRow(x.hi, x.hs, x.best > 1 ? x.w[x.hi] : (poWin(x.games[0]) ? (poWin(x.games[0]) === x.hi ? 'W' : '') : null), x.best, x.winner)}${poTeamRow(x.lo, x.ls, x.best > 1 ? x.w[x.lo] : (poWin(x.games[0]) ? (poWin(x.games[0]) === x.lo ? 'W' : '') : null), x.best, x.winner)}<div class="po-gs">${chips}</div></div>`;
+}
+function poView() {
+  const b = poBracket(), on = b.on, left = poRegLeft(), adm = hbAdmin(), s = b.seeds;
+  if (s.length < 6) return '<div class="panel"><div class="pad note">The bracket shows once standings exist.</div></div>';
+  const st = hbStandings(), rec = t => { const r = st.find(x => x.t === t) || {}; return (r.w || 0) + '-' + (r.l || 0); };
+  const head = on ? (b.champ ? `<div class="po-champ">🏆 <b>${hbLogo(b.champ, true)}${esc(b.champ)}</b> are the Season 6 champions</div>` : '')
+    : `<div class="banner ${left ? 'info' : 'warn'}" style="margin:0 0 12px">${left ? `<b>Projected bracket.</b> ${left} regular-season game${left === 1 ? '' : 's'} left, so these are the seeds if the season ended today.` : '<b>The regular season is done.</b> These are the final seeds.'}${adm ? ' The commissioner starts the playoffs below.' : ''}</div>`;
+  const byeRow = (t, n) => `<div class="po-m po-bye">${poTeamRow(t, n, null, 1, null)}<div class="po-gs note">Bye · waits for the ${n === 1 ? '4/5' : '3/6'} winner</div></div>`;
+  const bracket = `<div class="po-br">
+    <div class="po-col"><h3>Wild card <small>1 game · 9 innings · week ${PO_WK.wc}</small></h3>${byeRow(s[0], 1)}${poBox(b.wa)}${byeRow(s[1], 2)}${poBox(b.wb)}</div>
+    <div class="po-col po-mid"><h3>Semifinals <small>best of 3 · 9 innings · week ${PO_WK.semi}</small></h3>${poBox(b.sa, '#1 ' + esc(s[0]) + ' v the 4/5 winner')}${poBox(b.sb, '#2 ' + esc(s[1]) + ' v the 3/6 winner')}</div>
+    <div class="po-col po-mid"><h3>Finals <small>best of 5 · 9 innings · week ${PO_WK.fin}</small></h3>${poBox(b.f, 'Semifinal winners')}</div>
+    <div class="po-col po-mid"><h3>Champion</h3><div class="po-cup${b.champ ? ' won' : ''}">${b.champ ? hbLogo(b.champ, true) + '<b>' + esc(b.champ) + '</b>' : '<span>Champion</span>'}</div></div></div>`;
+  const seedsTbl = `<div class="panel"><h2>Seeds <span>${on ? 'locked when the playoffs started' : 'if the season ended today'}</span></h2><div class="tbl-wrap"><table><thead><tr><th>Seed</th><th class="l">Team</th><th>Record</th><th class="l">How</th></tr></thead><tbody>${s.map((t, i) => `<tr${hbMe() === t ? ' class="me"' : ''}><td>#${i + 1}</td><td class="l">${hbLogo(t)}${esc(t)}</td><td>${rec(t)}</td><td class="l note">${i < 2 ? 'won the ' + esc((hbConfOf(t) || '').replace(' Conference', '')) + ' conference · bye' : 'best record left'}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const place = on ? poFinish(b) : {}, reg = hbSeedOrder(st).map(r => r.t);
+  const elim = on ? [b.wa, b.wb, b.sa, b.sb, b.f].filter(x => x && x.loser).map(x => x.loser) : [];
+  const ord = reg.slice().sort((a, c) => { const pa = parseInt(place[a]) || 99, pc = parseInt(place[c]) || 99; return pa - pc || reg.indexOf(a) - reg.indexOf(c); });
+  const finals = `<div class="panel"><h2>Final standings <span>bottom 4 enter the lottery</span></h2><div class="tbl-wrap"><table class="po-fs"><tbody>${ord.map(t => `<tr class="${place[t] === '1st' ? 'p1' : place[t] === '2nd' ? 'p2' : place[t] === '3rd' ? 'p3' : ''}"><td>${place[t] || (s.includes(t) ? '<span class="note">alive</span>' : '')}</td><td class="l">${hbLogo(t)}${esc(t)}</td><td>${rec(t)}</td><td class="note">${!s.includes(t) ? 'lottery' : elim.includes(t) ? 'eliminated' : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const cm = adm ? `<div class="panel" style="margin-top:14px"><h2>Commish <span>playoffs</span></h2><div class="pad" style="display:grid;gap:10px">${on ? `<div class="note">Playoff games are in the schedule for weeks ${PO_WK.wc}-${PO_WK.fin}. Lineups, stadium picks, AutoTeam, the stats bot sheet and box scores work like any other game. Set the current week to ${PO_WK.wc} in the Commish tab when you're ready. Game 3 of a semifinal and games 4-5 of the finals appear only when needed.</div><div><button class="hb-mini" data-po="stop">Turn playoffs off</button></div>`
+    : `<div class="note">${left ? '<b>' + left + ' regular-season game' + (left === 1 ? ' is' : 's are') + ' not final yet.</b> You can still start, but the seeds are locked when you do.' : 'Check the seeds, change them if a tiebreak needs it, then start.'}</div>
+      <div class="po-seedsel">${s.map((t, i) => `<label>#${i + 1}<select data-poseed="${i}">${TEAMS.map(x => `<option ${x === t ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`).join('')}</div>
+      <div><button class="primary" data-po="start">Start the playoffs with these seeds</button></div>`}</div></div>` : '';
+  return `${head}<div class="panel po-panel"><h2>Season 6 playoffs <span>higher seed is home every game</span></h2><div class="pad">${bracket}</div></div>
+   <div class="hb-two" style="margin-top:14px">${seedsTbl}${finals}</div>${cm}`;
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-tpo]'); if (t && typeof tpOpen === 'function') { tpOpen(t.dataset.tpo); return; }
+  if (e.target.closest('#tab-po [data-gm="open"]')) { setTimeout(() => showTab('hm'), 0); return; }
+  const b = e.target.closest('[data-po]'); if (!b) return; const a = b.dataset.po;
+  if (a === 'tab') { showTab('po'); return; }
+  if (!hbAdmin()) return;
+  if (a === 'start') { const seeds = [...document.querySelectorAll('[data-poseed]')].sort((x, y) => x.dataset.poseed - y.dataset.poseed).map(x => x.value);
+    if (new Set(seeds).size !== 6) { toast('Each seed needs a different team.', 'bad'); return; }
+    if (!confirm('Start the playoffs with these seeds?\n\n' + seeds.map((t, i) => '#' + (i + 1) + ' ' + t).join('\n'))) return;
+    if (await hbPut('season/config', Object.assign({}, HB.cfg || {}, { po: { on: true, seeds, at: Date.now() } }))) toast('Playoffs started. Week ' + PO_WK.wc + ' games are on the schedule.', 'good'); }
+  else if (a === 'stop') { if (!confirm('Turn the playoffs off? Playoff games disappear from the schedule (their box scores are kept).')) return; await hbPut('season/config', Object.assign({}, HB.cfg || {}, { po: Object.assign({}, poCfg() || {}, { on: false }) })); }
+});
+
+/* ============ ALL-STARS: each GM gets 9 votes per conference (one per player), can write in a player or add a vote to one
+   already nominated. Votes live in ssnap docs (one per voter) so two GMs voting at once never overwrite each other. ============ */
+const AS_CONF = () => Object.keys(HB_CONF); // ['Hater Conference', 'Chill Guys Conference']
+const AS_SHORT = c => c.replace(' Conference', '');
+const AS_KEY = c => c.startsWith('Hater') ? 'H' : 'C';
+const AS_MIN_G = 5, AS_VOTES = 9, AS_ANN_VOTES = 2;
+const asCfg = () => (HB.snaps && HB.snaps.as_cfg) || {};
+const asDocs = p => Object.entries(HB.snaps || {}).filter(([k]) => k.startsWith(p)).map(([k, v]) => Object.assign({ _id: k }, v));
+const asGmOf = t => (asCfg().gm || {})[t] || t;
+const asVoter = () => { if (hbAdmin() && HB.asAs) return HB.asAs; const me = hbMe(); return me ? asGmOf(me) : null; };
+const asVkey = v => 'as_v_' + hbNk(v);
+function asGames() { // games played this season, from the box scores
+  if (asGames.c && asGames.k === Object.keys(HB.scores || {}).length) return asGames.c;
+  const g = {}; try { const rows = stSeasonRows(), mx = Math.max(...rows.map(r => r.s || 0)); rows.filter(r => r.s === mx && r.pid >= 0).forEach(r => g[r.pid] = Math.max(g[r.pid] || 0, r.G || 0)); } catch (e) {}
+  asGames.c = g; asGames.k = Object.keys(HB.scores || {}).length; return g;
+}
+function asFind(name) {
+  const base = s => hbNk(String(s || '').replace(/\(.*?\)/g, '')), k = hbNk(name), kb = base(name), inner = (String(name).match(/\(([^)]*)\)/) || [])[1];
+  let i = P.findIndex(p => p && hbNk(p.name) === k); if (i < 0) i = P.findIndex(p => p && base(p.name) === kb);
+  if (i < 0 && inner) i = P.findIndex(p => p && (hbNk(p.name) === hbNk(inner) || base(p.name) === base(inner)));
+  return i;
+}
+function asTally(conf) {
+  const own = wiOwner(), noms = asDocs('as_n_').filter(n => n.conf === conf && P[n.pid]), votes = asDocs('as_v_'), out = {};
+  noms.forEach(n => out[n.pid] = { pid: n.pid, by: n.by, t: n.t || 0, voters: [] });
+  votes.forEach(v => (v[AS_KEY(conf)] || []).forEach(pid => { if (!out[pid] && P[pid]) out[pid] = { pid, by: v.gm, t: v.t || 0, voters: [] }; if (out[pid]) out[pid].voters.push(v.gm); }));
+  return Object.values(out).map(x => Object.assign(x, { n: x.voters.length, team: own[x.pid] || 'unsigned', mii: !!P[x.pid].mii })).sort((a, b) => b.n - a.n || a.t - b.t);
+}
+function asRoster(conf) { const t = asTally(conf).filter(x => x.n > 0), np = t.filter(x => !x.mii).slice(0, 8), mi = t.filter(x => x.mii).slice(0, 1); return np.concat(mi); }
+function asMine(conf) { const v = asVoter(); if (!v) return []; const d = (HB.snaps || {})[asVkey(v)]; return (d && d[AS_KEY(conf)]) || []; }
+function asConfPanel(conf) {
+  const tally = asTally(conf), mine = asMine(conf), v = asVoter(), closed = !!asCfg().closed, g = asGames(), own = wiOwner(), stars = new Set(asRoster(conf).map(x => x.pid));
+  const left = AS_VOTES - mine.length, can = v && !closed;
+  const rows = tally.map(x => `<tr class="${stars.has(x.pid) ? 'as-in' : ''}"><td class="l">${ico(P[x.pid], 20)}<span class="pclick" data-pid="${x.pid}">${esc(hbSn(x.pid))}</span>${x.mii ? ' <span class="chip">Mii</span>' : ''}${stars.has(x.pid) ? ' <span class="chip g" title="Would make the team if voting ended now">All-Star</span>' : ''}</td><td class="l">${hbLogo(x.team)}${esc(x.team)}</td><td class="num"><b>${x.n}</b></td><td class="l note">${x.voters.map(esc).join(', ')}</td>
+    <td>${can ? (mine.includes(x.pid) ? `<button class="hb-mini" data-asv="${x.pid}" data-conf="${esc(conf)}">✓ Voted</button>` : `<button class="hb-mini primary" data-asv="${x.pid}" data-conf="${esc(conf)}" ${left <= 0 ? 'disabled title="You have used all 9 votes"' : ''}>+ Vote</button>`) : ''}</td></tr>`).join('');
+  const taken = new Set(tally.map(x => x.pid));
+  const elig = P.map((p, i) => i).filter(i => P[i] && own[i] && hbConfOf(own[i]) === conf && !taken.has(i) && (g[i] || 0) >= AS_MIN_G).sort((a, b) => hbSn(a).localeCompare(hbSn(b)));
+  return `<div class="panel"><h2>${esc(AS_SHORT(conf))} nominations <span>${esc(HB_CONF[conf].join(' · '))}</span></h2>
+   ${v ? `<div class="pad note" style="padding-bottom:0">Voting as <b>${esc(v)}</b>: ${mine.length}/${AS_VOTES} votes used${closed ? ' · voting is closed' : ''}.</div>` : '<div class="pad note" style="padding-bottom:0">Join your team to vote.</div>'}
+   <div class="tbl-wrap"><table><thead><tr><th class="l">Player</th><th class="l">Team</th><th>Votes</th><th class="l">Voters</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="note">No nominations yet.</td></tr>'}</tbody></table></div>
+   ${can ? `<div class="pad as-add"><select data-asnom="${esc(conf)}"><option value="">Write in a player (${AS_MIN_G}+ games)…</option>${elig.map(i => `<option value="${i}">${esc(hbSn(i))} · ${esc(own[i])} · ${g[i]} G</option>`).join('')}</select><button class="hb-mini primary" data-asnomgo="${esc(conf)}" ${left <= 0 ? 'disabled' : ''}>Nominate + vote</button></div>` : ''}</div>`;
+}
+function asTeamPanel(conf) {
+  const ros = asRoster(conf), cfg = asCfg(), lu = ((cfg.lineup || {})[AS_KEY(conf)]) || { pos: {}, order: [] }, adm = hbAdmin(), POS = ['P', 'C', '1B', '2B', 'SS', '3B', 'LF', 'CF', 'RF'];
+  const ord = (lu.order || []).filter(p => ros.some(x => x.pid === p)).concat(ros.map(x => x.pid).filter(p => !(lu.order || []).includes(p)));
+  return `<div class="panel"><h2>${esc(AS_SHORT(conf))} All-Stars <span>top 8 players + top Mii by votes</span></h2><div class="tbl-wrap"><table><thead><tr><th>Bat</th><th class="l">Player</th><th>Pos</th><th>Votes</th></tr></thead><tbody>${ord.map((pid, i) => { const x = ros.find(r => r.pid === pid); return `<tr><td>${adm ? `<select data-asord="${AS_KEY(conf)}" data-pid="${pid}">${ord.map((_, k) => `<option ${k === i ? 'selected' : ''}>${k + 1}</option>`).join('')}</select>` : i + 1}</td><td class="l">${ico(P[pid], 20)}${esc(hbSn(pid))} <span class="note">${esc(x.team)}</span></td><td>${adm ? `<select data-aspos="${AS_KEY(conf)}" data-pid="${pid}"><option value="">—</option>${POS.map(p => `<option ${(lu.pos || {})[pid] === p ? 'selected' : ''}>${p}</option>`).join('')}</select>` : esc((lu.pos || {})[pid] || '—')}</td><td class="num">${x.n}</td></tr>`; }).join('') || '<tr><td colspan="4" class="note">No votes yet.</td></tr>'}</tbody></table></div>
+   ${adm && ros.length ? '<div class="pad note">Commish: set positions and the batting order here once voting closes.</div>' : ''}</div>`;
+}
+function asAnnPanel() {
+  const own = wiOwner(), noms = asDocs('as_a_'), votes = asDocs('as_v_'), v = asVoter(), closed = !!asCfg().closed, myD = v ? (HB.snaps || {})[asVkey(v)] || {} : {}, myA = myD.ann || [];
+  const t = noms.map(n => ({ pid: n.pid, by: n.by, voters: votes.filter(x => (x.ann || []).includes(n.pid)).map(x => x.gm) })).sort((a, b) => b.voters.length - a.voters.length);
+  const kill = votes.filter(x => x.kill === 'yes').map(x => x.gm), keep = votes.filter(x => x.kill === 'no').map(x => x.gm);
+  const can = v && !closed;
+  return `<div class="panel"><h2>Announcers <span>All-Star game booth · ${AS_ANN_VOTES} votes each</span></h2><div class="tbl-wrap"><table><thead><tr><th class="l">Announcer</th><th>Votes</th><th class="l">Voters</th><th></th></tr></thead><tbody>${t.map(x => `<tr><td class="l">${ico(P[x.pid], 20)}${esc(hbSn(x.pid))} <span class="note">${esc(own[x.pid] || 'unsigned')}</span></td><td class="num"><b>${x.voters.length}</b></td><td class="l note">${x.voters.map(esc).join(', ')}</td><td>${can ? `<button class="hb-mini${myA.includes(x.pid) ? '' : ' primary'}" data-asann="${x.pid}" ${!myA.includes(x.pid) && myA.length >= AS_ANN_VOTES ? 'disabled' : ''}>${myA.includes(x.pid) ? '✓ Voted' : '+ Vote'}</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="note">No announcers nominated yet.</td></tr>'}</tbody></table></div>
+   ${can ? `<div class="pad as-add"><select id="asAnnSel"><option value="">Nominate an announcer…</option>${P.map((p, i) => i).filter(i => P[i] && P[i].mii && !noms.some(n => n.pid === i)).sort((a, b) => hbSn(a).localeCompare(hbSn(b))).map(i => `<option value="${i}">${esc(hbSn(i))}${own[i] ? ' · ' + esc(own[i]) : ''}</option>`).join('')}</select><button class="hb-mini primary" data-asanngo="1">Nominate</button></div>` : ''}
+   <div class="pad" style="border-top:1px solid var(--line)"><b>Kill the announcer booth for this game?</b> <span class="note">Yes ${kill.length}${kill.length ? ' (' + kill.map(esc).join(', ') + ')' : ''} · No ${keep.length}${keep.length ? ' (' + keep.map(esc).join(', ') + ')' : ''}</span>
+   ${can ? `<div style="display:flex;gap:6px;margin-top:6px"><button class="hb-mini${myD.kill === 'yes' ? ' primary' : ''}" data-askill="yes">Yes, kill it</button><button class="hb-mini${myD.kill === 'no' ? ' primary' : ''}" data-askill="no">No, keep it</button></div>` : ''}</div></div>`;
+}
+function asView() {
+  const cfg = asCfg(), adm = hbAdmin(), C = AS_CONF();
+  const voterSel = adm ? `<label class="hb-f">Commish: vote as <select data-asas="1"><option value="">${hbMe() ? esc(asGmOf(hbMe())) + ' (you)' : 'pick a GM'}</option>${[...new Set(TEAMS.map(asGmOf).concat(asDocs('as_v_').map(v => v.gm)))].filter(x => !hbMe() || x !== asGmOf(hbMe())).map(x => `<option ${HB.asAs === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : '';
+  const rules = `<div class="panel"><h2>All-Star voting <span>${cfg.challenge ? 'Hate-or-Chill Challenge ' + esc(cfg.challenge) : 'Haters v Chill Guys'}</span></h2><div class="pad as-rules">
+    <ol><li>Must have played <b>${AS_MIN_G} games</b>.</li><li>Every GM gets <b>${AS_VOTES} votes for each conference</b>, one vote per player.</li><li>All-Star game at <b>Mario Stadium (Night)</b>.</li><li><b>All players starred.</b></li><li>Each team is <b>8 players and 1 Mii</b>.</li></ol>
+    <div class="note">Write in someone new, or add your vote to someone already nominated. Highlighted players would make the team if voting ended now.${cfg.closed ? ' <b>Voting is closed.</b>' : ''}</div>${voterSel}</div></div>`;
+  const cm = adm ? `<div class="panel"><h2>Commish <span>All-Stars</span></h2><div class="pad" style="display:grid;gap:10px">
+    <div><b>GM names</b> <span class="note">Votes show under each GM's name. A GM who votes on the site votes as their team's name here.</span><div class="as-gms">${TEAMS.map(t => `<label>${hbLogo(t)}${esc(t)}<input data-asgm="${esc(t)}" value="${esc((cfg.gm || {})[t] || '')}" placeholder="GM name"></label>`).join('')}</div></div>
+    <label class="hb-f">Hate-or-Chill Challenge record <input data-aschal="1" value="${esc(cfg.challenge || '')}" placeholder="e.g. 2-4" style="max-width:120px"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="hb-mini" data-asx="seed">Add the votes from the spreadsheet (Ben, Dawson, Bryce)</button><button class="hb-mini" data-asx="close">${cfg.closed ? 'Reopen voting' : 'Close voting'}</button></div></div></div>` : '';
+  return `${rules}<div class="hb-two" style="margin-top:14px">${C.map(asConfPanel).join('')}</div><div class="hb-two" style="margin-top:14px">${C.map(asTeamPanel).join('')}</div><div class="hb-two" style="margin-top:14px">${asAnnPanel()}${cm}</div>`;
+}
+async function asSetMine(patch) { const v = asVoter(); if (!v) { toast('Join your team to vote.', 'bad'); return false; } const k = asVkey(v), cur = (HB.snaps || {})[k] || {};
+  return hbPut('ssnap/' + k, Object.assign({ gm: v, H: [], C: [], ann: [], kill: null }, cur, patch, { gm: v, t: Date.now() })); }
+async function asVote(conf, pid) {
+  if (asCfg().closed) return; const key = AS_KEY(conf), mine = asMine(conf);
+  if (mine.includes(pid)) return asSetMine({ [key]: mine.filter(x => x !== pid) });
+  if (mine.length >= AS_VOTES) { toast(`You've used all ${AS_VOTES} ${AS_SHORT(conf)} votes. Remove one first.`, 'bad'); return; }
+  return asSetMine({ [key]: mine.concat([pid]) });
+}
+const AS_SHEET = { H: [['Green Noki', 'Ben'], ['Fire Bro', 'Ben, Dawson'], ['Bowser', 'Ben, Dawson, Bryce'], ['Yellow Pianta', 'Ben, Dawson, Bryce'], ['Red Kritter', 'Dawson, Bryce'], ['Blue Dry Bones', 'Dawson'], ['Red Kamek', 'Dawson, Bryce'], ['Drake', 'Dawson'], ['Ron (Black Shy Guy)', 'Dawson'], ['WhachyJ', 'Dawson']],
+  C: [['King K Rool', 'Dawson, Ben, Bryce'], ['Funky Kong', 'Dawson, Bryce'], ['Brown Kritter', 'Dawson, Bryce'], ['Blue Kritter', 'Dawson'], ['Wiggler', 'Dawson'], ['King Boo', 'Dawson'], ['Kritter', 'Dawson'], ['Blue Pianta', 'Dawson'], ['Dark Bones', 'Ben'], ['ODick', 'Dawson']], ann: ['Brannan'] };
+async function asSeed() {
+  const miss = [], per = {}, noms = [];
+  for (const key of ['H', 'C']) for (const [nm, vs] of AS_SHEET[key]) { const pid = asFind(nm); if (pid < 0) { miss.push(nm); continue; } const voters = vs.split(',').map(s => s.trim());
+    noms.push({ pid, key, by: voters[0] }); voters.forEach(v => { per[v] = per[v] || { H: [], C: [] }; if (!per[v][key].includes(pid)) per[v][key].push(pid); }); }
+  const conf = k => AS_CONF().find(c => AS_KEY(c) === k);
+  for (const n of noms) if (!(HB.snaps || {})['as_n_' + n.pid]) await hbPut('ssnap/as_n_' + n.pid, { pid: n.pid, conf: conf(n.key), by: n.by, t: Date.now() });
+  for (const [v, x] of Object.entries(per)) { const k = asVkey(v), cur = (HB.snaps || {})[k] || {}; await hbPut('ssnap/' + k, Object.assign({ ann: [], kill: null }, cur, { gm: v, H: [...new Set((cur.H || []).concat(x.H))].slice(0, AS_VOTES), C: [...new Set((cur.C || []).concat(x.C))].slice(0, AS_VOTES), t: Date.now() })); }
+  for (const a of AS_SHEET.ann) { const pid = asFind(a); if (pid < 0) miss.push(a + ' (announcer)'); else if (!(HB.snaps || {})['as_a_' + pid]) await hbPut('ssnap/as_a_' + pid, { pid, by: 'sheet', t: Date.now() }); }
+  toast(miss.length ? 'Added the sheet votes. Not found on the site: ' + miss.join(', ') + '. Nominate them by hand.' : 'Added every vote from the sheet.', miss.length ? 'bad' : 'good');
+}
+document.addEventListener('click', async e => {
+  const v = e.target.closest('[data-asv]'); if (v) { await asVote(v.dataset.conf, +v.dataset.asv); return; }
+  const n = e.target.closest('[data-asnomgo]'); if (n) { const conf = n.dataset.asnomgo, sel = [...document.querySelectorAll('[data-asnom]')].find(s => s.dataset.asnom === conf); const pid = sel && sel.value !== '' ? +sel.value : null; if (pid == null) { toast('Pick a player first.', 'bad'); return; }
+    if (asMine(conf).length >= AS_VOTES) { toast(`You've used all ${AS_VOTES} votes for this conference.`, 'bad'); return; }
+    await hbPut('ssnap/as_n_' + pid, { pid, conf, by: asVoter(), t: Date.now() }); await asVote(conf, pid); return; }
+  const a = e.target.closest('[data-asann]'); if (a) { const pid = +a.dataset.asann, my = (((HB.snaps || {})[asVkey(asVoter() || '')]) || {}).ann || []; await asSetMine({ ann: my.includes(pid) ? my.filter(x => x !== pid) : my.concat([pid]).slice(0, AS_ANN_VOTES) }); return; }
+  if (e.target.closest('[data-asanngo]')) { const s = $('#asAnnSel'); if (!s || s.value === '') { toast('Pick an announcer first.', 'bad'); return; } await hbPut('ssnap/as_a_' + s.value, { pid: +s.value, by: asVoter() || '', t: Date.now() }); return; }
+  const k = e.target.closest('[data-askill]'); if (k) { await asSetMine({ kill: k.dataset.askill }); return; }
+  const x = e.target.closest('[data-asx]'); if (x && hbAdmin()) { if (x.dataset.asx === 'seed') await asSeed(); else await hbPut('ssnap/as_cfg', Object.assign({}, asCfg(), { closed: !asCfg().closed })); }
+});
+document.addEventListener('change', async e => { const t = e.target; if (!t || !t.dataset) return;
+  if (t.dataset.asas) { HB.asAs = t.value || null; renderHub(); }
+  else if (t.dataset.asgm && hbAdmin()) { const gm = Object.assign({}, asCfg().gm || {}); if (t.value.trim()) gm[t.dataset.asgm] = t.value.trim(); else delete gm[t.dataset.asgm]; await hbPut('ssnap/as_cfg', Object.assign({}, asCfg(), { gm })); }
+  else if (t.dataset.aschal && hbAdmin()) await hbPut('ssnap/as_cfg', Object.assign({}, asCfg(), { challenge: t.value.trim() }));
+  else if ((t.dataset.aspos || t.dataset.asord) && hbAdmin()) { const key = t.dataset.aspos || t.dataset.asord, conf = AS_CONF().find(c => AS_KEY(c) === key), cfg = asCfg(), all = Object.assign({}, cfg.lineup || {}), lu = Object.assign({ pos: {}, order: [] }, all[key] || {}), pid = +t.dataset.pid;
+    if (t.dataset.aspos) { lu.pos = Object.assign({}, lu.pos); if (t.value) lu.pos[pid] = t.value; else delete lu.pos[pid]; }
+    else { const ros = asRoster(conf).map(x => x.pid), ord = (lu.order || []).filter(p => ros.includes(p)).concat(ros.filter(p => !(lu.order || []).includes(p))).filter(p => p !== pid); ord.splice(+t.value - 1, 0, pid); lu.order = ord; }
+    all[key] = lu; await hbPut('ssnap/as_cfg', Object.assign({}, cfg, { lineup: all })); }
+});
 /* ---- blank score sheet for the stats bot (it watches the video and fills in the stats) ---- */
 function gmBotSheet(g) {
   const s = HB.scores[g.gid] || {}, pl = s.played && s.played.away ? s.played : { away: g.away, home: g.home };
   const side = t => { const x = atTeam(t, g.wk); return [dcName ? dcName(t) : t].concat(x ? x.players.map(p => p.name) : hbRoster(t).map(id => P[id] && P[id].name).filter(Boolean)); };
   const A = side(pl.away), H = side(pl.home), rows = A.slice(1).concat([''], H), w = Math.max(...A.concat(H).map(x => x.length)) + 4;
   const ctr = x => { const l = Math.floor((w - x.length) / 2); return '|' + ' '.repeat(l) + x + ' '.repeat(w - x.length - l) + '|'; };
-  return `Week ${g.wk} · ${pl.away} at ${pl.home}\n\n` + [ctr(A[0]), '| :' + '-'.repeat(w - 4) + ': |'].concat(rows.map(ctr)).join('\n');
+  return `Week ${g.wk}${g.po ? ' · ' + poLabel(g) : ''} · ${pl.away} at ${pl.home}\n\n` + [ctr(A[0]), '| :' + '-'.repeat(w - 4) + ': |'].concat(rows.map(ctr)).join('\n');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-botsheet]'); if (!b) return; const g = gmG(b.dataset.botsheet); if (!g) return; const t = gmBotSheet(g);
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Blank sheet copied. Paste it to the stats bot with the game video.', 'good')).catch(() => prompt('Copy this:', t)); });
@@ -8929,7 +9157,7 @@ function gmPage() {
     return `<div class="gm-tm ${pos} ${win ? 'win' : fin ? 'lose' : ''}">${hbLogo(t, true)}<div class="gm-tn"><b>${esc(t)}</b><span>${r.w || 0}-${r.l || 0} · ${hbRoleTxt(g, s, side)}</span></div><div class="gm-sc">${sc == null ? '' : sc}</div></div>`; };
   const ord = hbPlayedOrder(g, s);
   const status = fin ? `<b>${esc(hbFinTxt(s).toUpperCase())}</b>` : live ? `<b class="live">LIVE${s.inn ? ' · ' + esc(s.inn) : ''}</b>` : `<b>WEEK ${g.wk}</b><span>Upcoming</span>`;
-  return `<div class="gm"><div class="gm-top"><button class="hb-mini" data-gm="back">← Scoreboard</button><span class="note">Week ${g.wk} · Game ${g.gid.slice(g.gid.indexOf('g') + 1)}</span></div>
+  return `<div class="gm"><div class="gm-top"><button class="hb-mini" data-gm="back">← Scoreboard</button><span class="note">${g.po ? '🏆 ' + esc(poLabel(g)) + ' · week ' + g.wk + ' · 9 innings' : 'Week ' + g.wk + ' · Game ' + g.gid.slice(g.gid.indexOf('g') + 1)}</span></div>
    <div class="gm-hd">${tm(ord[0], 'away')}<div class="gm-mid">${status}<span>${esc(gmVenue(g, s))}</span></div>${tm(ord[1], 'home')}</div>
    ${gmLus(g, s)}
    <div class="gm-botsheet"><button class="linkb" data-botsheet="${esc(g.gid)}">📋 Copy blank sheet for the stats bot</button><span class="note">Both lineups, with the week in the title so the bot's file goes into the right game.</span></div>
