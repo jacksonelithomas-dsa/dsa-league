@@ -5602,12 +5602,14 @@ function hbStandingsView() {
 const HE = { team: null, wk: null, pos: {}, order: [], stars: new Set(), dirty: false, sel: null };
 function hbLoad(team, wk) { if (wk === 'wi') return wiLoadHE(team); const l = hbLineup(team, wk); HE.team = team; HE.wk = wk; HE.pos = l ? Object.assign({}, l.pos) : {}; HE.order = l ? l.slots.slice() : []; HE.stars = new Set(l ? l.stars : []); HE.dirty = false; HE.sel = null; }
 const hbEditable = (team, wk) => wk === 'wi' || (hbAdmin() && TEAMS.includes(team)) || hbCanAct(team) && !hbAutoHeld(wk) && !hbTeamDone(team, wk) && (wk > hbCur() || (wk === hbCur() && !(HB.cfg && HB.cfg.locked)));
+// stars reset after the regular season: week 10 stars don't stop a player being starred in the first playoff week
+const hbStarCarry = wk => typeof wk === 'number' && wk !== PO_WK.wc;
 function hbStarBlock(team, wk, id) {
   // why a player cannot be starred this week, or '' when they can
   if (HE.stars.has(id)) return '';
   if (P[id].mii) return hbSn(id) + ' is a Mii. Miis cannot be starred.';
   if (HE.stars.size >= HB_MAX_STARS) return `Only ${HB_MAX_STARS} stars a week.`;
-  const prev = hbDoc(team, wk - 1), next = hbDoc(team, wk + 1);
+  const prev = hbStarCarry(wk) ? hbDoc(team, wk - 1) : null, next = hbStarCarry(wk + 1) ? hbDoc(team, wk + 1) : null;
   if (prev && (prev.stars || []).includes(id)) return hbSn(id) + ' was starred last week. A player cannot be starred two weeks in a row.';
   if (next && (next.stars || []).includes(id)) return hbSn(id) + ' is starred the next week. A player cannot be starred two weeks in a row.';
   return '';
@@ -5639,7 +5641,7 @@ function hbLineupView() {
   const cust = HE.order.length ? { slots: HE.order, pos: HE.pos } : null, tm = r.length && cust ? Core.buildTeam(r, cust) : null, strength = tm ? Core.teamScore(r, cust) : null;
   const occ = {}; HE.order.forEach((id, i) => occ[HE.pos[id]] = [id, i]);
   const spots = HB_POS.map(q => { const [x, y] = HB_XY[q], o = occ[q]; return `<div class="hb-spot${o ? '' : ' empty'}" data-hbdrop="${q}" style="left:${x}%;top:${y}%">${o ? hbCard2(o[0], team, wk, ed, o[1]) : `<span class="hb-pn">${q}</span>`}<span class="hb-pl2">${q}</span></div>`; }).join('');
-  const prevStars = W ? [] : ((hbDoc(team, wk - 1) || {}).stars || []);
+  const prevStars = W || !hbStarCarry(wk) ? [] : ((hbDoc(team, wk - 1) || {}).stars || []);
   const order = HE.order.map((id, i) => `<div class="hb-row"><span class="hb-n">${i + 1}</span>${ico(P[id], 22)}<span class="hb-rn">${pcl(id)} ${P[id].cap ? '<span class="chip cap">C</span>' : ''}${HE.stars.has(id) ? ' <b class="hb-s">★</b>' : ''}</span><span class="hb-pp">${esc(HE.pos[id] || '')}</span>
      <span class="hb-mv"><button data-hbo="up" data-i="${i}" aria-label="Move up" ${!ed || !i ? 'disabled' : ''}>↑</button><button data-hbo="dn" data-i="${i}" aria-label="Move down" ${!ed || i === HE.order.length - 1 ? 'disabled' : ''}>↓</button></span></div>`).join('');
   if (W) return wiPage(team, r, tm, strength, spots, order, bench, msgs, ed);
@@ -5689,7 +5691,7 @@ document.addEventListener('dragend', () => { HE.drag = null; });
 function hbRostersView() {
   const cur = hbCur(), done = (HB.cfg && HB.cfg.locked) || TEAMS.every(t => hbFrozen(t, cur)), wk = HB.rweek || (done && HB_WEEKS.includes(cur + 1) ? cur + 1 : cur); HB.rweek = wk;
   const cards = TEAMS.map(t => {
-    const fz = hbFrozen(t, wk), ts = 0, ros = new Set(hbRoster(t)), l = hbLineup(t, wk), r = hbProfs(hbRoster(t)), doc = hbDoc(t, wk), prev = (hbDoc(t, wk - 1) || {}).stars || [];
+    const fz = hbFrozen(t, wk), ts = 0, ros = new Set(hbRoster(t)), l = hbLineup(t, wk), r = hbProfs(hbRoster(t)), doc = hbDoc(t, wk), prev = hbStarCarry(wk) ? (hbDoc(t, wk - 1) || {}).stars || [] : [];
     const starters = l ? l.slots : [], bench = r.filter(p => !starters.includes(p.id)), tm = l ? hbBuilt(t, l) : null, stars = l ? l.stars : [];
     const row = (id, i) => `<tr><td class="l">${i != null ? `<span class="muted">${i + 1}</span> ` : ''}${ico(P[id], 20)}<b class="pclick" data-pid="${id}">${esc(hbSn(id))}</b> ${P[id].cap ? '<span class="chip cap">C</span>' : ''}${!ros.has(id) ? ' <span class="chip" title="Traded away since this lineup was set">traded</span>' : ''}${stars.includes(id) ? ' <b class="hb-s" title="Starred this week">★</b>' : ''}${prev.includes(id) ? ' <span class="chip w" title="Starred last week, so not eligible this week">★ last wk</span>' : ''}</td><td>${esc(l && l.pos[id] || '')}</td><td class="num">${P[id].bat.toFixed(2)}</td><td class="num">${P[id].ra.toFixed(1)}</td></tr>`;
     const traded = starters.filter(i => !ros.has(i));
@@ -5699,7 +5701,7 @@ function hbRostersView() {
      ${bench.length ? `<div class="pad"><div class="note" style="margin-bottom:4px">Dugout</div><div class="chips">${bench.map(p => `<span class="chip">${ico(p, 16)}<span class="pclick" data-pid="${p.id}">${esc(hbSn(p.id))}</span>${stars.includes(p.id) ? ' <b class="hb-s">★</b>' : ''}</span>`).join('')}</div></div>` : ''}</div>`; }).join('');
   return `<div class="panel"><h2>Rosters <span>Current rosters, with each team's lineup and stars for the week</span></h2><div class="pad" style="display:grid;gap:10px">${hbWeekBar('rweek', wk)}
    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button data-coachdl="1">🧠 Download coach file for Claude</button><span class="note">Every roster, lineup, star, stat, the schedule and chemistry in one file. Upload it to your Claude coach chat and ask for advice.</span></div>
-   <div class="note">Each team can star ${HB_MAX_STARS} players a week. A player cannot be starred two weeks in a row, and Miis cannot be starred. Tap a name for stats.</div></div></div><div class="hb-lbs" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">${cards}</div>`;
+   <div class="note">Each team can star ${HB_MAX_STARS} players a week. A player cannot be starred two weeks in a row (stars reset for the playoffs), and Miis cannot be starred. Tap a name for stats.</div></div></div><div class="hb-lbs" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">${cards}</div>`;
 }
 
 /* ---- trades (players and Season 7 picks) ---- */
@@ -8105,7 +8107,7 @@ function hbCoachFile() {
     return { week: w, source: hbFrozen(t, w) ? gmLuSrc(hbAsPlayed(t, w) || l) : hbDoc(t, w) ? 'saved by coach' : l.saved ? 'carried over from week ' + l.from : 'automatic (not saved)', battingOrder: l.slots.map((i, k) => ({ bats: k + 1, name: nm(i), pos: (l.pos || {})[i] || null, star: (l.stars || []).includes(i) })),
       goodChemPairs: b ? b.chem.good : null, badChemPairs: b ? b.chem.bad : null, items: b && b.items ? b.items.items + ' of ' + b.items.n : null }; };
   const game = (t, w) => { const g = HB_GAMES.find(x => x.wk === w && (x.away === t || x.home === t)); if (!g) return null; const s = HB.scores[g.gid] || {}; return { week: w, opponent: g.away === t ? g.home : g.away, home: g.home === t, stadium: (typeof gmVenue === 'function' ? gmVenue(g, s) : '') || null, final: s.status === 'final' ? { us: g.home === t ? s.hs : s.as, them: g.home === t ? s.as : s.hs } : null }; };
-  const teams = TEAMS.map(t => { const ros = hbRoster(t), st = hbStandings().find(x => x.t === t) || {}, lastStars = ((hbAsPlayed(t, locked ? cur : cur - 1) || {}).stars || []).map(nm);
+  const teams = TEAMS.map(t => { const ros = hbRoster(t), st = hbStandings().find(x => x.t === t) || {}, lastStars = hbStarCarry(locked ? cur + 1 : cur) ? ((hbAsPlayed(t, locked ? cur : cur - 1) || {}).stars || []).map(nm) : [];
     return { team: t, record: (st.w || 0) + '-' + (st.l || 0), runsFor: st.rs, runsAgainst: st.ra, captain: ros.filter(i => P[i] && P[i].cap).map(nm), roster: ros.map(nm),
       thisWeek: lu(t, cur), nextWeek: locked ? lu(t, cur + 1) : null, starredLastLockedWeek: lastStars, schedule: HB_WEEKS.map(w => game(t, w)).filter(Boolean) }; });
   const ROLE = typeof ROLE_NAME !== 'undefined' ? ROLE_NAME : {};
@@ -8115,7 +8117,7 @@ function hbCoachFile() {
   const trades = (HB.tlog || []).slice().sort((a, b) => (a.t || 0) - (b.t || 0)).map(l => ({ date: l.t ? new Date(l.t).toISOString().slice(0, 10) : null, moves: (l.legs || []).map(x => (x.pid != null ? nm(x.pid) : x.what || 'pick') + ': ' + x.from + ' → ' + x.to) }));
   return { format: 'dsa-coach/1', league: 'DSA (Darkhorse Slugging Association), Mario Super Sluggers', exported: new Date().toISOString(), exportedBy: me, currentWeek: cur, currentWeekLocked: locked,
     nextLock: (() => { const w = locked ? cur + 1 : cur, at = hbAutoAt(w); return at ? { week: w, at: new Date(at).toISOString(), local: hbAutoFmt(at) } : null; })(),
-    rules: { starsPerWeek: HB_MAX_STARS, starRule: 'A player cannot be starred two weeks in a row, and Miis cannot be starred.', lineupSize: 9, tradeDeadline: hbDeadlineAt() ? new Date(hbDeadlineAt()).toISOString() : 'before week ' + hbDeadline() + ' games', tradesOpen: hbTradeOpen() },
+    rules: { starsPerWeek: HB_MAX_STARS, starRule: 'A player cannot be starred two weeks in a row, and Miis cannot be starred. Stars reset after the regular season: a player starred in week 10 can be starred in the first playoff week.', lineupSize: 9, tradeDeadline: hbDeadlineAt() ? new Date(hbDeadlineAt()).toISOString() : 'before week ' + hbDeadline() + ' games', tradesOpen: hbTradeOpen() },
     standings: hbStandings().map((x, k) => ({ rank: k + 1, team: x.t, w: x.w, l: x.l, runsFor: x.rs, runsAgainst: x.ra })), teams, players, seasonTrades: trades,
     pastSeasonInsights: typeof BOXINS !== 'undefined' ? BOXINS : null,
     notes: 'siteBatRating and siteRunsAllowedRating are the site model ratings (higher bat = better hitter, lower RA = better pitcher). season6 is this season from entered box scores; career is past seasons. goodChem/badChem already apply Mii color rules.' };
